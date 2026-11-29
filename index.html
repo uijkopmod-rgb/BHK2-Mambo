@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังเก็บโค้ดของ BHK2 Mambo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09060e;
+            --card-bg: rgba(24, 18, 36, 0.72);
+            --card-border: rgba(244, 114, 182, 0.35);
+            --accent-pink: #f472b6;
+            --accent-purple: #a855f7;
+            --accent-glow: rgba(244, 114, 182, 0.45);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --code-bg: #0f0a19;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                linear-gradient(135deg, #09060e 0%, #140c24 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์แสงฟุ้งพื้นหลัง */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 8s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(244, 114, 182, 0.25);
+            top: -50px;
+            left: -50px;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(168, 85, 247, 0.22);
+            bottom: -80px;
+            right: -50px;
+            animation-delay: -4s;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+            100% { transform: scale(1.15) translate(15px, -15px); opacity: 0.9; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ส่วนหัวข้อหลัก */
+        .header {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(244, 114, 182, 0.15);
+            border: 1px solid rgba(244, 114, 182, 0.4);
+            color: #fbcfe8;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-pink);
+            animation: blink 1.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        h1 {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 10%, #fbcfe8 55%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 24px rgba(244, 114, 182, 0.25);
+            line-height: 1.25;
+        }
+
+        /* การ์ดหลัก */
+        .script-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+
+        .script-card:hover {
+            border-color: rgba(244, 114, 182, 0.65);
+            box-shadow: 
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                0 0 30px rgba(244, 114, 182, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* ส่วนบนของการ์ด (สติ๊กเกอร์ + ชื่อสคริป) */
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .sticker-wrapper {
+            position: relative;
+            flex-shrink: 0;
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            padding: 3px;
+            background: linear-gradient(135deg, #f472b6, #a855f7);
+            box-shadow: 0 8px 24px rgba(244, 114, 182, 0.35);
+            animation: floatSticker 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .sticker-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 17px;
+            display: block;
+            background-color: #1e152d;
+        }
+
+        .title-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .script-title {
+            font-size: clamp(1.25rem, 3.8vw, 1.6rem);
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag-universal {
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: linear-gradient(90deg, rgba(244, 114, 182, 0.25), rgba(168, 85, 247, 0.25));
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            color: #fbcfe8;
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        .script-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* กล่องแสดงโค้ดและปุ่ม Copy */
+        .code-box-container {
+            background: var(--code-bg);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            position: relative;
+        }
+
+        .code-scroll {
+            flex: 1;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(244, 114, 182, 0.4) transparent;
+        }
+
+        .code-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: rgba(244, 114, 182, 0.4);
+            border-radius: 10px;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            color: #f9a8d4;
+            white-space: nowrap;
+            user-select: all;
+        }
+
+        /* ปุ่ม Copy */
+        .copy-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.5);
+            filter: brightness(1.08);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.96);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .copy-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+        }
+
+        /* แถบแจ้งเตือนด้านล่าง (Toast) */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(16, 185, 129, 0.95);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 100;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(203, 213, 225, 0.5);
+            margin-top: 4px;
+        }
+
+        /* การปรับ UI อัตโนมัติสำหรับหน้าจอมือถือ (Mobile Responsive) */
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+
+            .script-card {
+                padding: 20px 18px;
+                border-radius: 20px;
+            }
+
+            .card-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 14px;
+            }
+
+            .sticker-wrapper {
+                width: 96px;
+                height: 96px;
+            }
+
+            .script-title {
+                justify-content: center;
+            }
+
+            .code-box-container {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .code-scroll {
+                padding: 6px 4px;
+                background: rgba(0, 0, 0, 0.25);
+                border-radius: 8px;
+            }
+
+            .copy-btn {
+                width: 100%;
+                padding: 13px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                <span>BHK2 MAMBO HUB</span>
+            </div>
+            <h1>คลังเก็บโค้ดของ BHK2 Mambo</h1>
+        </header>
+
+        <section class="script-card">
+            <div class="card-top">
+                <!-- ใส่ชื่อไฟล์รูปภาพ/สติ๊กเกอร์ของคุณใน src (เช่น 1000043844.gif) -->
+                <div class="sticker-wrapper">
+                    <img src="1000043844.gif" alt="BHK2 Mambo Sticker" onerror="this.src='https://media1.tenor.com/m/t69a2L3G268AAAAd/nekopara-chocola.gif'">
+                </div>
+                <div class="title-group">
+                    <h2 class="script-title">
+                        สคริปใช้ได้ทุกแมพ
+                        <span class="tag-universal">Universal</span>
+                    </h2>
+                    <p class="script-desc">กดปุ่ม Copy ด้านล่างเพื่อคัดลอกโค้ดไปวางในตัวรันสคริปต์ได้ทันที รองรับทั้งมือถือและคอมพิวเตอร์</p>
+                </div>
+            </div>
+
+            <div class="code-box-container">
+                <div class="code-scroll">
+                    <code id="scriptText">loadstring(game:HttpGet("https://raw.githubusercontent.com/uijkopmod-rgb/all/refs/heads/main/Yo/ALL-MAP/BHK2-Mambo/.exe.com/GG/.lua"))()</code>
+                </div>
+                <button class="copy-btn" id="copyBtn" onclick="copyScript()">
+                    <svg id="copyIcon" viewBox="0 0 24 24">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="copyLabel">Copy</span>
+                </button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 BHK2 Mambo • Script Repository
+        </footer>
+    </main>
+
+    <div class="toast" id="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>คัดลอกสคริปต์เรียบร้อยแล้ว!</span>
+    </div>
+
+    <script>
+        function copyScript() {
+            const scriptCode = document.getElementById('scriptText').innerText.trim();
+            const copyBtn = document.getElementById('copyBtn');
+            const copyLabel = document.getElementById('copyLabel');
+            const copyIcon = document.getElementById('copyIcon');
+            const toast = document.getElementById('toast');
+
+            const handleSuccess = () => {
+                copyBtn.classList.add('copied');
+                copyLabel.innerText = 'Copied!';
+                copyIcon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+                toast.classList.add('show');
+
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyLabel.innerText = 'Copy';
+                    copyIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+                    toast.classList.remove('show');
+                }, 2200);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(scriptCode).then(handleSuccess).catch(() => fallbackCopy(scriptCode, handleSuccess));
+            } else {
+                fallbackCopy(scriptCode, handleSuccess);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                callback();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
