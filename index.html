@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>BHK2 Mambo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+:root{--bg:#0b0b0d;--panel:#141318;--panel2:#1c1922;--purple:#a879ff;--line:rgba(177,137,255,.2);--muted:#9b95a5;--white:#f7f4fc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#291b3d 0,transparent 42%),var(--bg);color:var(--white);font-family:'Kanit',sans-serif}
+button,input{font:inherit}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line);background:#0d0b11d9;backdrop-filter:blur(15px);position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:700;letter-spacing:.4px;background:linear-gradient(90deg,#fff,#c5a6ff,#9360e9,#fff);background-size:220%;color:transparent;background-clip:text;animation:shine 5s linear infinite,float 3s ease-in-out infinite}
+@keyframes shine{to{background-position:220%}}@keyframes float{50%{transform:translateY(-3px)}}
+.brand small{font-size:13px;font-weight:400;color:#d4c2f0;margin-left:7px}
+.status{font-size:11px;color:#c5a8f2;border:1px solid var(--line);padding:6px 11px;border-radius:30px}
+main{width:min(1080px,calc(100% - 32px));margin:32px auto 0}
+.hero{padding:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,#21172f,#121016 70%,#21152f);position:relative;overflow:hidden;animation:enter .6s ease}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-30px;top:-100px;background:#9b64f4;filter:blur(90px);opacity:.28}
+.kicker{font-size:10px;letter-spacing:2px;color:#c3a5f3}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.15;margin:12px 0 8px}
+h1 span{background:linear-gradient(100deg,#fff,#c6a5ff,#8c5bd7);color:transparent;background-clip:text;animation:shine 5s linear infinite;background-size:200%}
+.hero p{margin:0;color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px}
+.section-head h2{font-size:21px;font-weight:500;margin:0}
+.section-head small{color:var(--muted);font-size:11px}
+.search{height:50px;display:flex;align-items:center;gap:10px;padding:0 15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.search span{color:var(--purple);font-size:20px}
+.search input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:13px}
+.search input::placeholder{color:#77717f}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:17px}
+.card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:.25s;animation:enter .5s ease}
+.card:hover{transform:translateY(-5px);border-color:#9567df;box-shadow:0 12px 35px #0005}
+.cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card-body{padding:15px}
+.tag{font-size:10px;color:#c9aff4;background:#8d5bd51c;border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.card h3{font-size:17px;font-weight:500;margin:12px 0 4px}
+.card p{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.7}
+.btn{border:0;border-radius:9px;padding:10px 15px;background:linear-gradient(120deg,#9866e5,#7045b5);color:white;font-size:12px;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.secondary{background:#241d30;border:1px solid var(--line);color:#d9c8f3}
+.actions{display:flex;gap:8px}.actions .btn{flex:1}
+.detail{display:none;margin-top:24px;animation:enter .3s ease}
+.back{border:0;background:none;color:#c5a5f3;padding:8px 0 14px;cursor:pointer}
+.detail-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel)}
+.detail-cover{width:100%;max-height:420px;aspect-ratio:16/7;object-fit:cover;display:block}
+.detail-content{padding:22px}
+.detail-content h2{font-weight:500;margin:0 0 5px}
+.detail-content p{font-size:12px;color:var(--muted)}
+.code-head{background:var(--panel2);border:1px solid var(--line);border-bottom:0;padding:10px 13px;border-radius:10px 10px 0 0;color:#c9b2ef;font-size:11px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;margin:0;padding:16px;background:#09080c;border:1px solid var(--line);border-radius:0 0 10px 10px;color:#d6c2f4;font:12px/1.8 ui-monospace,monospace}
+.detail-actions{display:flex;gap:9px;margin-top:14px}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted)}
+footer{max-width:1080px;margin:55px auto 0;padding:20px 16px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+footer strong{color:#c5a5f3;font-weight:500}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#392652;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:12px;transition:.2s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar{height:60px;padding:0 15px}.brand{font-size:18px}.brand small{font-size:11px}main{margin-top:20px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.detail-content{padding:16px}.detail-actions{flex-direction:column}footer{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">BHK2 <small>คลังสคริป</small></div>
+  <div class="status">SCRIPT LIBRARY</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="kicker">BHK2 MAMBO COLLECTION</div>
+    <h1><span>BHK2</span> คลังสคริป</h1>
+    <p>คลังสคริปต์จาก BHK2 Mambo</p>
+  </section>
+
+  <section id="library">
+    <div class="section-head"><h2>สคริปต์</h2><small>2 SCRIPTS</small></div>
+    <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ค้นหาชื่อสคริปต์..." autocomplete="off"></label>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">ไม่พบสคริปต์</div>
+  </section>
+
+  <section class="detail" id="detail">
+    <button class="back" id="back">← กลับไปหน้าคลังสคริปต์</button>
+    <article class="detail-card">
+      <img class="detail-cover" id="detailCover" src="BHK2-cover.png" alt="Script cover">
+      <div class="detail-content">
+        <span class="tag" id="detailCategory">ROBLOX</span>
+        <h2 id="detailTitle">BHK2 Mambo ALL</h2>
+        <p id="detailDescription">สคริปต์หลักจาก BHK2 Mambo</p>
+        <div class="code-head">SCRIPT CODE · LUA</div>
+        <pre id="code"></pre>
+        <div class="detail-actions">
+          <button class="btn" id="copyCode">คัดลอกสคริปต์</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+<footer><span>Created by <strong>BHK2 Mambo</strong></span><span>BHK2</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const scripts = [
+  {
+    id: "bhk2-main",
+    name: "BHK2 Mambo ALL",
+    description: "สคริปต์หลักจาก BHK2 Mambo",
+    image: "BHK2-cover.png",
+    code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/uijkopmod-rgb/All_GR/refs/heads/main/TY/AG/AAA/UI/BHK2_Mambo/.lua"))()'
+  },
+  {
+    id: "hitbox",
+    name: "Hitbox - ไอเดียจากคอมเม้น | BHK2 Mambo",
+    description: "สคริปต์ Hitbox จาก BHK2 Mambo",
+    image: "Hitbox-cover.png",
+    code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/uijkopmod-rgb/Hitbox/refs/heads/main/Vo"))()'
+  }
+];
+
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const library = document.getElementById('library');
+const detail = document.getElementById('detail');
+const empty = document.getElementById('empty');
+const code = document.getElementById('code');
+let currentScript = scripts[0];
+let toastTimer;
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const filtered = scripts.filter(item =>
+    (item.name + " " + item.description).toLowerCase().includes(query)
+  );
+  grid.innerHTML = "";
+  filtered.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const image = document.createElement('img');
+    image.className = 'cover';
+    image.src = item.image;
+    image.alt = item.name + ' cover';
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = 'ROBLOX';
+
+    const title = document.createElement('h3');
+    title.textContent = item.name;
+
+    const description = document.createElement('p');
+    description.textContent = item.description;
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    const view = document.createElement('button');
+    view.className = 'btn';
+    view.type = 'button';
+    view.textContent = 'ดูสคริปต์';
+    view.addEventListener('click', () => openDetail(item));
+
+    const copy = document.createElement('button');
+    copy.className = 'btn secondary';
+    copy.type = 'button';
+    copy.textContent = 'คัดลอก';
+    copy.addEventListener('click', () => copyScript(item));
+
+    actions.append(view, copy);
+    body.append(tag, title, description, actions);
+    card.append(image, body);
+    grid.appendChild(card);
+  });
+  empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+function openDetail(item) {
+  currentScript = item;
+  document.getElementById('detailCover').src = item.image;
+  document.getElementById('detailCover').alt = item.name + ' cover';
+  document.getElementById('detailTitle').textContent = item.name;
+  document.getElementById('detailDescription').textContent = item.description;
+  document.getElementById('detailCategory').textContent = 'ROBLOX';
+  code.textContent = item.code;
+  library.hidden = true;
+  detail.style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showLibrary() {
+  detail.style.display = 'none';
+  library.hidden = false;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+async function copyScript(item = currentScript) {
+  try {
+    await navigator.clipboard.writeText(item.code);
+    toast('คัดลอกสคริปต์แล้ว');
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = item.code;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    toast(ok ? 'คัดลอกสคริปต์แล้ว' : 'คัดลอกไม่สำเร็จ');
+  }
+}
+
+search.addEventListener('input', render);
+document.getElementById('back').addEventListener('click', showLibrary);
+document.getElementById('copyCode').addEventListener('click', () => copyScript());
+render();
+</script>
+</body>
+</html>
