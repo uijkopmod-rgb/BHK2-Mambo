@@ -1,0 +1,75 @@
+.wg-panel{
+  margin-top:18px;
+  padding:19px;
+  border:1px solid #3a3a3a;
+  border-radius:16px;
+  background:linear-gradient(145deg,#171717,#0e0e0e 75%);
+  box-shadow:0 14px 35px #0005;
+  animation:wg-enter .28s ease both;
+}
+.wg-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.wg-kicker{display:block;margin-bottom:5px;color:#a9a9a9;font-size:9px;letter-spacing:1.8px}
+.wg-heading h3{margin:0;color:#f5f5f5;font-size:20px;font-weight:600}
+.wg-heading p{margin:4px 0 0;color:#929292;font-size:11px;line-height:1.65}
+.wg-live{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 10px;border:1px solid #3b3b3b;border-radius:30px;color:#d8d8d8;background:#ffffff08;font-size:9px}
+.wg-live i{width:7px;height:7px;border-radius:50%;background:#e5e5e5;box-shadow:0 0 10px #fff8;animation:wg-pulse 1.3s ease-in-out infinite}
+.wg-tabs{display:flex;gap:7px;margin-bottom:13px;padding:4px;border:1px solid #303030;border-radius:11px;background:#090909}
+.wg-tab{flex:1;min-height:37px;border:1px solid transparent;border-radius:8px;background:transparent;color:#a4a4a4;font:inherit;font-size:11px;cursor:pointer;transition:.18s}
+.wg-tab.is-active{border-color:#555;background:#292929;color:#fff;box-shadow:0 3px 12px #0006}
+.wg-pane{min-width:0}
+.wg-fishing-scene{position:relative;height:178px;overflow:hidden;border:1px solid #3c3c3c;border-radius:13px;background:linear-gradient(180deg,#242424 0%,#3a3a3a 56%,#202020 57%,#111 100%)}
+.wg-scene-sky{position:absolute;inset:0 0 43%}
+.wg-cloud{position:absolute;width:75px;height:22px;border-radius:30px;background:#858585;opacity:.14;filter:blur(1px)}
+.wg-cloud:before,.wg-cloud:after{position:absolute;bottom:4px;content:"";border-radius:50%;background:inherit}
+.wg-cloud:before{left:14px;width:30px;height:30px}.wg-cloud:after{left:34px;width:23px;height:23px}
+.wg-cloud-one{top:34px;left:16%}.wg-cloud-two{top:58px;right:17%;transform:scale(.72)}
+.wg-scene-shore{position:absolute;left:0;right:0;bottom:43%;height:8px;background:linear-gradient(90deg,#696969,#b0b0b0,#555)}
+.wg-water{position:absolute;left:0;right:0;bottom:0;height:45%;overflow:hidden;background:linear-gradient(180deg,#3c3c3c,#1d1d1d 68%,#111)}
+.wg-water-line{position:absolute;left:-10%;width:120%;height:20px;border-top:1px solid #ffffff30;border-radius:50%;transform:rotate(-3deg)}
+.wg-water-line-one{top:16px}.wg-water-line-two{top:42px;transform:rotate(2deg)}
+.wg-fishing-title{position:absolute;top:13px;left:16px;display:flex;flex-direction:column;gap:3px}
+.wg-fishing-title strong{color:#fff;font-size:15px;letter-spacing:.5px}
+.wg-fishing-title span{color:#b7b7b7;font-size:9px}
+.wg-bobber{position:absolute;left:68%;top:47%;width:15px;height:33px;border:2px solid #e5e5e5;border-radius:50% 50% 45% 45%;background:linear-gradient(180deg,#f5f5f5 0 48%,#777 49% 100%);transform:translate(-50%,-50%);transition:top .25s ease,transform .25s ease}
+.wg-bobber:before{position:absolute;left:50%;bottom:100%;width:1px;height:49px;background:#d4d4d4;content:"";transform:translateX(-50%)}
+.wg-bobber span{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#333;transform:translate(-50%,-50%)}
+.wg-bobber.is-casting{top:66%;transform:translate(-50%,-50%) rotate(8deg)}
+.wg-bobber.is-biting{top:72%;transform:translate(-50%,-50%) scale(.84);animation:wg-bite .28s ease-in-out infinite alternate}
+.wg-fishing-info{display:grid;grid-template-columns:.75fr 1.25fr;gap:9px;margin-top:12px}
+.wg-stat{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid #363636;border-radius:10px;background:#111}
+.wg-stat span{color:#8e8e8e;font-size:9px}.wg-stat strong{color:#f3f3f3;font-size:12px;font-weight:600}
+.wg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wg-action{min-height:40px;padding:9px 12px;border:1px solid #484848;border-radius:9px;background:#242424;color:#eee;font:inherit;font-size:11px;cursor:pointer;transition:.18s}
+.wg-action:hover:not(:disabled){border-color:#999;background:#303030;transform:translateY(-1px)}
+.wg-action-primary{border-color:#eee;background:linear-gradient(120deg,#f2f2f2,#cfcfcf);color:#111;font-weight:600}
+.wg-action-primary:hover:not(:disabled){background:#fff}
+.wg-action:disabled{opacity:.38;cursor:not-allowed}
+.wg-action.wg-ready{border-color:#fff;background:#fff;color:#111;box-shadow:0 0 0 3px #ffffff1c;animation:wg-ready 0.55s ease-in-out infinite alternate}
+.wg-feedback{min-height:17px;margin:9px 1px 0;color:#a5a5a5;font-size:10px;text-align:center}
+.wg-xo-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.wg-xo-toolbar label{color:#aaa;font-size:10px}
+.wg-xo-toolbar select{min-height:34px;flex:1;min-width:130px;padding:6px 9px;border:1px solid #444;border-radius:8px;background:#171717;color:#eee;font:inherit;font-size:10px}
+.wg-xo-status{flex-basis:100%;color:#ddd;font-size:11px;text-align:center}
+.wg-xo-board{display:grid;width:min(100%,330px);grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 auto;padding:9px;border:1px solid #3c3c3c;border-radius:13px;background:#0a0a0a}
+.wg-xo-cell{display:grid;aspect-ratio:1;place-items:center;border:1px solid #383838;border-radius:9px;background:linear-gradient(145deg,#222,#141414);color:#fff;font-family:Arial,sans-serif;font-size:clamp(32px,8vw,48px);font-weight:700;cursor:pointer;transition:.15s}
+.wg-xo-cell:disabled{cursor:default}.wg-xo-cell:not(:disabled):hover{border-color:#aaa;background:#303030}
+.wg-xo-cell.wg-x-mark{color:#f2f2f2}.wg-xo-cell.wg-o-mark{color:#929292}
+.wg-xo-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.wg-xo-legend{display:flex;align-items:center;gap:6px;color:#aaa;font-size:9px;flex-wrap:wrap}
+.wg-x-mark{color:#fff}.wg-o-mark{color:#8d8d8d}
+.wg-xo-legend b{font-family:Arial,sans-serif;font-size:14px}
+.wg-xo-footer .wg-action{min-width:100px}
+.wg-footnote{margin-top:13px;padding-top:10px;border-top:1px solid #292929;color:#777;font-size:9px;line-height:1.6;text-align:center}
+@keyframes wg-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wg-pulse{50%{opacity:.35;box-shadow:0 0 2px #fff}}
+@keyframes wg-bite{to{top:67%;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes wg-ready{to{box-shadow:0 0 0 5px #ffffff0d}}
+@media(max-width:520px){
+  .wg-panel{margin-top:13px;padding:13px;border-radius:13px}
+  .wg-heading{gap:8px}.wg-heading h3{font-size:18px}.wg-heading p{max-width:250px;font-size:10px}
+  .wg-live{padding:6px 8px;font-size:8px}
+  .wg-fishing-scene{height:160px}.wg-fishing-info{gap:7px}.wg-stat{padding:8px 9px}
+  .wg-xo-board{gap:6px;padding:7px}.wg-xo-footer{align-items:flex-start;flex-direction:column}
+  .wg-xo-footer .wg-action{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.wg-panel,.wg-live i,.wg-bobber,.wg-action.wg-ready{animation:none!important;transition:none!important}}
