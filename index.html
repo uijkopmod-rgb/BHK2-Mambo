@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1a11">
+<title>BHK2 Mambo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="waiting-games.css">
+<link rel="stylesheet" href="checkers.css">
+<style>
+:root{--bg:#08120c;--panel:#111e15;--panel2:#19291e;--purple:#dfc27c;--line:rgba(223,194,124,.24);--muted:#a9b7a9;--white:#f6f2e7}
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 80% -10%,rgba(34,105,63,.29),transparent 43%),radial-gradient(ellipse at 8% 36%,rgba(123,29,42,.13),transparent 39%),#08120c;color:var(--white)}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-repeat:repeat}
+body:before{opacity:.27;background-image:radial-gradient(2px 2px at 30px 40px,#fff 98%,transparent),radial-gradient(2px 2px at 110px 150px,rgba(255,255,255,.8) 98%,transparent),radial-gradient(1px 1px at 190px 80px,#fff 98%,transparent);background-size:230px 230px,310px 310px,180px 180px;animation:bhkSnow 23s linear infinite}
+body:after{opacity:.17;background-image:radial-gradient(3px 3px at 70px 30px,rgba(239,218,163,.95) 98%,transparent),radial-gradient(2px 2px at 170px 170px,rgba(255,255,255,.8) 98%,transparent);background-size:370px 370px,270px 270px;animation:bhkSnow 35s linear infinite reverse}
+@keyframes bhkSnow{from{background-position:0 -100px,0 -200px,0 -80px}to{background-position:0 900px,0 760px,0 1100px}}
+.topbar{position:sticky;z-index:5;border-bottom-color:rgba(223,194,124,.24);background:rgba(5,16,10,.94);box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.topbar:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8e2532,#dfc27c,#17613c,#dfc27c,#8e2532)}
+.brand{background:linear-gradient(90deg,#fff3d4,#e5c579,#f4eee0,#b9d5bd,#fff3d4);background-size:220%;color:transparent;background-clip:text}
+.brand small{color:#d8c79f}.status{color:#e5ca87;border-color:rgba(223,194,124,.35);background:rgba(22,68,44,.25)}
+main,footer{position:relative;z-index:2}
+.hero{min-height:178px;border-color:rgba(223,194,124,.34);background:radial-gradient(ellipse at 90% 10%,rgba(178,43,57,.2),transparent 42%),linear-gradient(112deg,#123322 0%,#0d1c13 58%,#241319 100%);box-shadow:inset 0 1px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.22)}
+.hero:before{content:"";position:absolute;z-index:0;right:26px;bottom:-28px;width:174px;height:190px;opacity:.82;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 260'%3E%3Cpath d='M110 8 98 28 105 28 80 65 93 65 59 108 77 108 37 157 183 157 143 108 161 108 127 65 140 65 115 28 122 28Z' fill='%23185b3b' stroke='%23d7b66b' stroke-width='2'/%3E%3Cpath d='M98 157h24v42H98z' fill='%238b5637'/%3E%3Cpath d='M110 0 115 12 128 13 118 22 121 35 110 28 99 35 102 22 92 13 105 12Z' fill='%23f0d17e'/%3E%3Ccircle cx='91' cy='82' r='7' fill='%23b52e3d' stroke='%23f2d18a' stroke-width='2'/%3E%3Ccircle cx='135' cy='99' r='7' fill='%23e0bd68' stroke='%23fff0c5' stroke-width='2'/%3E%3Ccircle cx='73' cy='137' r='8' fill='%23b52e3d' stroke='%23f2d18a' stroke-width='2'/%3E%3Ccircle cx='151' cy='137' r='8' fill='%23e0bd68' stroke='%23fff0c5' stroke-width='2'/%3E%3Cpath d='M22 203q30-18 58 0t60 0 58 0' fill='none' stroke='%23f5f0df' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='188' r='3' fill='%23fff'/%3E%3Ccircle cx='172' cy='184' r='3' fill='%23fff'/%3E%3C/svg%3E")}
+.hero:after{content:"MERRY CHRISTMAS 2026";position:absolute;top:20px;right:22px;width:auto;height:auto;padding:7px 11px;border:1px solid rgba(223,194,124,.4);border-radius:30px;background:rgba(5,18,11,.62);color:#e8cc8b;filter:none;opacity:1;font-size:8px;font-weight:600;letter-spacing:1.8px}
+.hero h1,.hero p{position:relative;z-index:1}.hero h1{max-width:75%}.hero h1 span{background:linear-gradient(100deg,#fff5d9,#e5c476,#b8d6bd);color:transparent;background-clip:text}.hero p{color:#c2cdbf}
+.kicker{color:#e2c783}.section-head h2{color:#f4efdf}
+.search{border-color:rgba(223,194,124,.22);background:linear-gradient(135deg,#122017,#0d1711)}.search span{color:#e0bd70}.search:focus-within{border-color:rgba(223,194,124,.68);box-shadow:0 0 0 3px rgba(223,194,124,.08)}
+.card,.detail-card{border-color:rgba(223,194,124,.2);background:linear-gradient(145deg,#142119,#0e1711)}.card:hover{border-color:#b99a58;box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 22px rgba(27,103,62,.12)}
+.tag{color:#e7cb8c;border-color:rgba(223,194,124,.3);background:rgba(135,35,46,.16)}
+.btn{background:linear-gradient(120deg,#a52c3a,#74202c);color:#fff8e9;box-shadow:0 5px 14px rgba(92,20,30,.22)}.btn:hover{filter:brightness(1.13)}.btn.secondary{background:linear-gradient(135deg,#173d2a,#102719);border:1px solid rgba(223,194,124,.28);color:#e8d7ae}
+.back{color:#e1c47f}.code-head{background:#18251d;border-color:rgba(223,194,124,.2);color:#e3ca91}pre{background:#08110c;border-color:rgba(223,194,124,.18);color:#e4e8d9}
+.menu-button{border-color:rgba(223,194,124,.3);background:linear-gradient(145deg,#173b28,#0b1911)}.menu-button:hover{border-color:#dfc27c;background:linear-gradient(145deg,#24583a,#102217)}.menu-button span{background:linear-gradient(90deg,#f0d58f,#e9e1c8)}.menu-button[aria-expanded=true]{border-color:#dfc27c;background:#173b28}
+.menu-backdrop{z-index:6;background:rgba(0,8,4,.76)}.menu-panel{z-index:7;border-color:rgba(223,194,124,.28);background:linear-gradient(150deg,rgba(19,48,32,.99),rgba(8,20,13,.99));box-shadow:0 22px 65px #000c,inset 0 1px #ffffff10}.menu-label{color:#c3a96e}.menu-tab{color:#d9e1d5}.menu-tab .menu-symbol{border-color:rgba(223,194,124,.2);background:linear-gradient(145deg,#1c5033,#102719);color:#e8d5a5}.menu-tab:hover .menu-symbol{border-color:#dfc27c;background:linear-gradient(145deg,#286342,#173b28)}.menu-tab.active{border-color:rgba(223,194,124,.35);background:linear-gradient(110deg,rgba(142,38,49,.24),rgba(27,87,54,.2));box-shadow:inset 3px 0 #dfc27c,0 6px 15px #0004}.menu-tab.active .menu-symbol{background:linear-gradient(145deg,#e8cc8a,#b88b45);border-color:#f0d99e;color:#172216}
+#iconPage .icon-head{border-color:rgba(223,194,124,.24);background:linear-gradient(120deg,#173d29,#102117 75%)}#iconPage .icon-head h2{color:#f4e9c9}#iconPage .icon-head small{border-color:rgba(223,194,124,.3);background:rgba(0,0,0,.16);color:#e5cd96}
+.icon-search-row{border-color:rgba(223,194,124,.2);background:#0d1911}.icon-search-row .search span{border-color:rgba(223,194,124,.2);background:#183322;color:#e3c77d}.icon-search-button{border-color:#e3c77d;background:linear-gradient(145deg,#e5cd91,#aa8748);color:#172116}
+.icon-item{border-color:rgba(223,194,124,.19);background:linear-gradient(150deg,#17281c,#0d1711 85%)}.icon-item:hover{border-color:#b99a58;background:linear-gradient(145deg,#21442d,#14251a)}.icon-item-preview{border-color:rgba(223,194,124,.22);background:radial-gradient(circle at 30% 20%,#31553a,#17291c 65%)}.icon-message{border-color:rgba(223,194,124,.25);background:rgba(255,255,255,.025)}
+.icon-dialog{z-index:81}.icon-dialog-card{border-color:rgba(223,194,124,.3);background:linear-gradient(145deg,#1a3323,#0b1710)}.icon-dialog-close{border-color:rgba(223,194,124,.25);background:linear-gradient(145deg,#244832,#14281b)}.icon-large-preview{border-color:rgba(223,194,124,.25);background-color:#102016}.icon-download{border:1px solid rgba(223,194,124,.36);background:linear-gradient(120deg,#a52c3a,#74202c);color:#fff8e9}
+footer{border-top-color:rgba(223,194,124,.22);color:#a9b9aa}footer strong{color:#e4c77e}.toast{z-index:90;border-color:rgba(223,194,124,.34);background:#173d29}
+.chess-page-heading,.account-page-heading{border-color:rgba(223,194,124,.24)!important;background:linear-gradient(110deg,#173d29,#101d14 72%,#26151a)!important}.chess-kicker{color:#dfc27d!important}.chess-standard,.checkers-standard{border-color:rgba(223,194,124,.32)!important;color:#e2c77f!important;background:rgba(12,43,25,.4)!important}
+.chess-lobby,.checkers-lobby,.account-card,.chess-mode-card,.checkers-mode-card,.chess-side-panel,.checkers-side-panel{border-color:rgba(223,194,124,.2)!important;background:linear-gradient(145deg,#14271a,#0d1711)!important}.chess-mode-icon,.checkers-mode-icon{color:#e4c67f!important}.chess-mode-tag,.checkers-mode-tag,.chess-live-badge,.checkers-live-badge{border-color:rgba(223,194,124,.28)!important;color:#e5cc91!important;background:rgba(22,68,42,.26)!important}
+.chess-primary-action,.checkers-primary-action{background:linear-gradient(120deg,#a52c3a,#74202c)!important}.chess-exit-button,.checkers-exit-button{border-color:rgba(223,194,124,.28)!important;background:linear-gradient(135deg,#173d2a,#102719)!important;color:#ead9b2!important}.chess-rules,.checkers-rules{border-color:rgba(223,194,124,.2)!important;background:#111e15!important}
+.match-countdown{z-index:100}.match-countdown-card,.avatar-editor-card{border-color:rgba(223,194,124,.34)!important;background:linear-gradient(145deg,#193b28,#0b1710)!important}.match-countdown-number{border-color:#dfc27c!important;color:#f3d995!important}.avatar-editor-modal{z-index:110}
+@media(max-width:520px){.hero{min-height:165px;padding:24px 20px 28px}.hero h1{max-width:100%;padding-top:16px}.hero p{max-width:82%}.hero:before{right:-12px;bottom:-48px;width:122px;height:155px;opacity:.38}.hero:after{top:12px;right:12px;padding:5px 8px;font-size:7px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-row">
+    <div class="brand">BHK2 <small>คลังสคริป</small></div>
+    <button class="menu-button" id="menuButton" type="button" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="topbar-tools">
+    <div class="status" id="topStatus">SCRIPT</div>
+  </div>
+</header>
+<audio id="musicAudio" preload="auto" aria-hidden="true"></audio>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<nav class="menu-panel" id="menuPanel" aria-label="เมนูหลัก">
+  <div class="menu-label">MENU</div>
+  <button class="menu-tab active" type="button" data-page="scripts"><span class="menu-symbol">▤</span>สคริป</button>
+  <button class="menu-tab" type="button" data-page="icons"><span class="menu-symbol">◇</span>Icon</button>
+  <button class="menu-tab" type="button" data-page="chess"><span class="menu-symbol">♞</span>หมากรุก</button>
+  <button class="menu-tab" type="button" data-page="checkers"><span class="menu-symbol">●</span>หมากฮอส</button>
+  <button class="menu-tab" type="button" data-page="account"><span class="menu-symbol">●</span>บัญชี</button>
+</nav>
+<main>
+  <section class="hero">
+    <h1><span>BHK2</span> คลังสคริป</h1>
+    <p>คลังสคริปต์จาก BHK2 Mambo</p>
+  </section>
+
+  <section id="library">
+    <div class="section-head"><h2>สคริปต์</h2></div>
+    <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ค้นหาชื่อสคริปต์..." autocomplete="off"></label>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">ไม่พบสคริปต์</div>
+  </section>
+
+  <section class="detail" id="detail">
+    <button class="back" id="back">← กลับไปหน้าคลังสคริปต์</button>
+    <article class="detail-card">
+      <img class="detail-cover" id="detailCover" src="BHK2-cover.png" alt="Script cover">
+      <div class="detail-content">
+        <span class="tag" id="detailCategory">ROBLOX</span>
+        <h2 id="detailTitle">BHK2 Mambo ALL</h2>
+        <div class="code-head">SCRIPT CODE · LUA</div>
+        <pre id="code"></pre>
+        <div class="detail-actions">
+          <button class="btn" id="copyCode">คัดลอกสคริปต์</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="chessPage" class="chess-page" hidden>
+    <div class="chess-page-heading">
+      <div><span class="chess-kicker">BHK2 GAME ROOM</span><h2>หมากรุก</h2><p>เล่นหมากรุกตามกติกามาตรฐาน กับบอทหรือผู้เล่นจริง</p></div>
+      <span class="chess-standard">STANDARD CHESS</span>
+    </div>
+
+    <div class="chess-lobby" id="chessLobby">
+      <div class="chess-lobby-profile">
+        <img id="chessLobbyAvatar" alt="รูปโปรไฟล์" src="">
+        <div><small>กำลังเล่นในชื่อ</small><strong id="chessLobbyName">BHK-000000</strong></div>
+        <button class="btn secondary" id="chessAccountShortcut" type="button">บัญชี</button>
+      </div>
+      <div class="chess-mode-grid">
+        <article class="chess-mode-card">
+          <div class="chess-mode-icon">♟</div><span class="chess-mode-tag">OFFLINE</span>
+          <h3>เล่นกับบอท</h3><p>เล่นกับคอมพิวเตอร์ได้ทันที มีการตรวจสอบการเดินและกติกาหมากรุกจริง</p>
+          <label class="chess-select-label" for="botDifficulty">ระดับบอท</label>
+          <select id="botDifficulty"><option value="easy">ง่าย</option><option value="normal" selected>ปานกลาง</option><option value="hard">ยาก</option></select>
+          <button class="btn chess-primary-action" id="startBotButton" type="button">เริ่มเล่นกับบอท</button>
+        </article>
+        <article class="chess-mode-card online-mode-card">
+          <div class="chess-mode-icon">♞</div><span class="chess-mode-tag">ONLINE</span>
+          <h3>เล่นกับผู้เล่นจริง</h3><p>ค้นหาคนที่กำลังรอเล่นอยู่ ระบบจะจับคู่และซิงก์การเดินแบบเรียลไทม์</p>
+          <div class="online-status" id="onlineStatus">พร้อมค้นหาคู่แข่ง</div>
+          <button class="btn chess-primary-action" id="findOpponentButton" type="button">ค้นหาผู้เล่น</button>
+          <button class="btn secondary chess-cancel-action" id="cancelSearchButton" type="button" hidden>ยกเลิกการค้นหา</button>
+        </article>
+      </div>
+    </div>
+
+    <div class="chess-game" id="chessGame" hidden>
+      <div class="chess-game-top">
+        <button class="back chess-back-button" id="leaveChessGame" type="button">← กลับหน้าเลือกโหมด</button>
+        <span class="chess-live-badge" id="chessGameType">BOT MATCH</span>
+      </div>
+      <div class="chess-game-layout">
+        <div class="chess-board-column">
+          <div class="chess-player-strip opponent-strip">
+            <img id="opponentAvatar" alt="คู่แข่ง" src="">
+            <div><strong id="opponentName">BHK2 BOT</strong><small id="opponentCaption">ผู้เล่นฝ่ายดำ</small></div>
+            <span class="chess-turn-dot" id="opponentTurnDot"></span>
+          </div>
+          <div class="chess-board-frame">
+            <div class="chess-board" id="chessBoard" role="grid" aria-label="กระดานหมากรุก"></div>
+            <div class="chess-file-labels" id="chessFileLabels"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+          </div>
+          <div class="promotion-picker" id="promotionPicker" hidden>
+            <button type="button" data-promotion="q">ควีน</button>
+            <button type="button" data-promotion="r">เรือ</button>
+            <button type="button" data-promotion="b">บิชอป</button>
+            <button type="button" data-promotion="n">ม้า</button>
+            <button type="button" id="cancelPromotion">ยกเลิก</button>
+          </div>
+          <div class="chess-player-strip self-strip">
+            <img id="selfAvatar" alt="โปรไฟล์ของคุณ" src="">
+            <div><strong id="selfName">คุณ</strong><small id="selfCaption">ผู้เล่นฝ่ายขาว</small></div>
+            <span class="chess-turn-dot" id="selfTurnDot"></span>
+          </div>
+        </div>
+        <aside class="chess-side-panel">
+          <div class="chess-turn-status" id="chessTurnStatus">ถึงตาคุณเดิน</div>
+          <div class="chess-last-move" id="chessLastMove">เริ่มเกมใหม่</div>
+          <div class="chess-move-list-wrap"><h3>ประวัติการเดิน</h3><ol class="chess-move-list" id="chessMoveList"></ol></div>
+          <div class="chess-game-actions">
+            <button class="btn secondary" id="restartBotButton" type="button">เริ่มเกมใหม่</button>
+            <button class="btn secondary" id="resignChessButton" type="button" hidden>ยอมแพ้</button>
+          </div>
+          <button class="btn chess-exit-button" id="chessReturnLobby" type="button">กลับไปเลือกโหมด</button>
+        </aside>
+      </div>
+    </div>
+
+    <details class="chess-rules" open>
+      <summary>กติกาหมากรุกและวิธีเล่น</summary>
+      <div class="chess-rules-grid">
+        <div><strong>เป้าหมาย</strong><p>ทำให้ขุนของอีกฝ่ายถูกรุกจนไม่มีทางหนี เรียกว่า “รุกฆาต”</p></div>
+        <div><strong>การเดินตัวหมาก</strong><p>ขุนเดิน 1 ช่อง, เรือเดินแนวตรง, บิชอปเดินแนวทแยง, ควีนเดินได้ทั้งสองแนว, ม้าเดินรูปตัว L และเบี้ยเดินไปข้างหน้า</p></div>
+        <div><strong>กติกาพิเศษ</strong><p>รองรับการเข้าป้อม, การกินผ่าน (En passant) และการเลื่อนขั้นเบี้ยเมื่อถึงแถวสุดท้าย</p></div>
+        <div><strong>ผลจบเกม</strong><p>เกมจบเมื่อรุกฆาต เสมอจากทางตันหรือกติกาเสมอ หรือผู้เล่นยอมแพ้</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="checkersPage" class="checkers-page" hidden>
+    <div class="checkers-page-heading">
+      <div><span class="chess-kicker">BHK2 GAME ROOM</span><h2>หมากฮอส</h2><p>จับคู่กับผู้เล่นจริงแบบออนไลน์ · ใช้เซิร์ฟเวอร์เดียวกับหมากรุก แต่แยกห้องแข่งขัน</p></div>
+      <span class="checkers-standard">ONLINE CHECKERS</span>
+    </div>
+
+    <div class="checkers-lobby" id="checkersLobby">
+      <div class="checkers-lobby-profile">
+        <div class="checkers-avatar">B</div>
+        <div><small>กำลังเล่นในชื่อ</small><strong id="checkersLobbyName">BHK-000000</strong></div>
+        <span class="checkers-shared-badge">BHK2 ACCOUNT</span>
+      </div>
+      <article class="checkers-mode-card">
+        <div class="checkers-mode-icon">●</div>
+        <span class="checkers-mode-tag">ONLINE · 1 VS 1</span>
+        <h3>เล่นกับผู้เล่นจริง</h3>
+        <p>ค้นหาคู่แข่งที่เลือกเล่นหมากฮอสเท่านั้น ห้องหมากฮอสจะแยกจากห้องหมากรุก</p>
+        <div class="checkers-online-status" id="checkersOnlineStatus" aria-live="polite">กำลังเชื่อมต่อเซิร์ฟเวอร์...</div>
+        <button class="btn checkers-primary-action" id="checkersFindButton" type="button">ค้นหาคู่แข่ง</button>
+        <button class="btn secondary checkers-cancel-action" id="checkersCancelButton" type="button" hidden>ยกเลิกการค้นหา</button>
+      </article>
+      <div class="checkers-lobby-note"><span>♟</span> จับคู่เฉพาะผู้เล่นที่อยู่ในคิวหมากฮอส · ไม่จับคู่ข้ามเกม</div>
+    </div>
+
+    <div class="checkers-game" id="checkersGame" hidden>
+      <div class="checkers-game-top">
+        <button class="back" id="checkersLeaveButton" type="button">← กลับหน้าเลือกโหมด</button>
+        <span class="checkers-live-badge" id="checkersGameType">LIVE MATCH</span>
+      </div>
+      <div class="checkers-game-layout">
+        <div class="checkers-board-column">
+          <div class="checkers-player-strip">
+            <div class="checkers-player-avatar" id="checkersOpponentAvatar">P2</div>
+            <div><strong id="checkersOpponentName">คู่แข่ง</strong><small id="checkersOpponentCaption">ผู้เล่นฝ่ายดำ</small></div>
+            <span class="checkers-turn-dot" id="checkersOpponentTurnDot"></span>
+          </div>
+          <div class="checkers-board-frame">
+            <div class="checkers-board" id="checkersBoard" role="grid" aria-label="กระดานหมากฮอส"></div>
+          </div>
+          <div class="checkers-player-strip self">
+            <div class="checkers-player-avatar self-avatar" id="checkersSelfAvatar">ME</div>
+            <div><strong id="checkersSelfName">คุณ</strong><small id="checkersSelfCaption">ผู้เล่นฝ่ายขาว</small></div>
+            <span class="checkers-turn-dot" id="checkersSelfTurnDot"></span>
+          </div>
+        </div>
+        <aside class="checkers-side-panel">
+          <div class="checkers-turn-status" id="checkersTurnStatus">รอเริ่มการแข่งขัน</div>
+          <div class="checkers-last-move" id="checkersLastMove">เริ่มเกมใหม่</div>
+          <div class="checkers-captured-panel"><span>กติกา</span><strong>บังคับกิน · กินต่อเนื่อง · ฮอสเดินทแยง</strong></div>
+          <button class="btn secondary checkers-resign-button" id="checkersResignButton" type="button" hidden>ยอมแพ้</button>
+          <button class="btn checkers-exit-button" id="checkersReturnLobby" type="button">กลับไปเลือกโหมด</button>
+        </aside>
+      </div>
+    </div>
+
+    <details class="checkers-rules" open>
+      <summary>กติกาหมากฮอส</summary>
+      <div class="checkers-rules-grid">
+        <div><strong>การเดิน</strong><p>ตัวหมากเดินทแยงไปข้างหน้าครั้งละ 1 ช่อง ส่วนฮอสเดินทแยงได้ทุกทิศทางครั้งละ 1 ช่อง</p></div>
+        <div><strong>การกิน</strong><p>กระโดดข้ามตัวหมากฝ่ายตรงข้ามไปยังช่องว่าง และระบบบังคับให้กินเมื่อมีโอกาส</p></div>
+        <div><strong>กินต่อเนื่อง</strong><p>หากกินแล้วตัวเดิมยังสามารถกินต่อได้ ต้องเดินตัวเดิมต่อจนหมดทางกิน</p></div>
+        <div><strong>ชนะการแข่งขัน</strong><p>ชนะเมื่ออีกฝ่ายไม่มีตัวหมากเหลือหรือไม่มีตาเดินที่ถูกต้อง รวมถึงกรณีอีกฝ่ายยอมแพ้</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section id="accountPage" class="account-page" hidden>
+    <div class="account-page-heading"><span class="chess-kicker">PLAYER ACCOUNT</span><h2>บัญชี</h2><p>โปรไฟล์ผู้เล่นของคุณ</p></div>
+    <div class="account-card account-profile-card" id="accountSignedIn">
+      <img class="account-avatar" id="accountAvatar" alt="รูปโปรไฟล์">
+      <div class="account-profile-details"><small>ชื่อผู้เล่นของคุณ</small><h3 id="accountUsername">BHK-000000</h3><p id="accountGuestLabel"></p><span id="accountEmail" hidden></span></div>
+      <button class="btn secondary" id="signOutButton" type="button">สุ่มชื่อใหม่</button>
+      <p class="guest-note">ชื่อผู้เล่นนี้เก็บไว้ในอุปกรณ์นี้ ไม่ต้องสมัครสมาชิก และจะไม่ซิงก์ข้ามอุปกรณ์</p>
+    </div>
+  </section>
+
+  <section id="iconPage">
+    <div class="icon-head">
+      <h2>Icon</h2>
+      <small id="iconCount"></small>
+    </div>
+    <div class="icon-search-row">
+      <label class="search">
+        <span>⌕</span>
+        <input id="iconSearch" type="search" placeholder="ค้นหาไอคอนภาษาไทยหรืออังกฤษ..." autocomplete="off">
+      </label>
+      <button class="btn icon-search-button" id="iconSearchButton" type="button">ค้นหา</button>
+    </div>
+    <div class="icon-grid" id="iconGrid"></div>
+    <div class="icon-message" id="iconMessage">พิมพ์คำค้นหาเพื่อค้นหาไอคอน</div>
+    <div class="icon-more" id="iconMoreWrap" hidden>
+      <button class="btn secondary" id="iconMoreButton" type="button">โหลดเพิ่มเติม</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-creator">
+    <span class="footer-label">ผู้สร้าง</span>
+    <span>YouTube: <strong>BHK2 Mambo</strong></span>
+    <span>TikTok: <strong>FORTUNE HUB</strong></span>
+  </div>
+</footer>
+<div class="match-countdown" id="matchCountdown" role="dialog" aria-modal="true" aria-labelledby="matchCountdownTitle" hidden>
+  <div class="match-countdown-card">
+    <span class="match-countdown-kicker">BHK2 ONLINE MATCH</span>
+    <h2 id="matchCountdownTitle">พบคู่แข่งแล้ว!</h2>
+    <p>กำลังเตรียมกระดานเพื่อเริ่มการแข่งขัน</p>
+    <div class="match-countdown-opponent"><span>คู่แข่งของคุณ</span><strong id="matchCountdownOpponent">ผู้เล่น</strong></div>
+    <div class="match-countdown-number" id="matchCountdownNumber" aria-live="assertive">10</div>
+    <span class="match-countdown-hint">เริ่มเกมอัตโนมัติเมื่อเวลานับถอยหลังหมด</span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="icon-dialog" id="iconDialog" role="dialog" aria-modal="true" aria-labelledby="iconDialogName">
+  <div class="icon-dialog-card">
+    <div class="icon-dialog-top">
+      <div>
+        <h3 id="iconDialogName">Icon name</h3>
+        <div class="icon-dialog-id" id="iconDialogId"></div>
+      </div>
+      <button class="icon-dialog-close" id="iconDialogClose" type="button" aria-label="ปิด">×</button>
+    </div>
+    <div class="icon-large-preview"><img id="iconDialogImage" alt="ตัวอย่างไอคอน"></div>
+    <div class="icon-color-row">
+      <label for="iconColor">ตั้งค่าสีไอคอน</label>
+      <input type="color" id="iconColor" value="#ffffff">
+    </div>
+    <button class="btn icon-download" id="iconDownload" type="button">ดาวโหลด PNG</button>
+    <p class="icon-note">PNG จะคงพื้นหลังเดิมที่อยู่ภายในไฟล์ไอคอน และไม่เพิ่มพื้นหลังให้ไอคอนที่โปร่งใส</p>
+  </div>
+</div>
+
+<script src="music.js" defer></script>
+<script src="scripts.js" defer></script>
+<script src="app.js" defer></script>
+<script src="lock-code.js" defer></script>
+<script src="lock-one-line.js" defer></script>
+<script type="module" src="chess-online.js"></script>
+<script type="module" src="checkers-online.js"></script>
+<script type="module" src="profile-avatar-sync.js"></script>
+<script src="waiting-games.js" defer></script>
+<script type="module" src="chat.js"></script>
+</body>
+</html>

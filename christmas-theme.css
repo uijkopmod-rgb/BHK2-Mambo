@@ -1,0 +1,304 @@
+:root{
+  --bg:#08110d;
+  --panel:#101a14;
+  --panel2:#18251d;
+  --purple:#d8b66b;
+  --line:rgba(216,182,107,.24);
+  --muted:#a7b5a9;
+  --white:#f6f3e9;
+}
+body{
+  background:
+    radial-gradient(ellipse at 82% -12%,rgba(35,104,65,.28),transparent 42%),
+    radial-gradient(ellipse at 10% 35%,rgba(105,25,34,.12),transparent 38%),
+    var(--bg);
+}
+.topbar{
+  border-bottom-color:rgba(216,182,107,.22);
+  background:rgba(5,16,11,.92);
+  box-shadow:0 8px 28px rgba(0,0,0,.24);
+}
+.topbar::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(90deg,#8d2430,#d6b66b,#17603b,#d6b66b,#8d2430);
+  opacity:.9;
+}
+.brand{
+  background:linear-gradient(90deg,#fff4d8,#e4c47a,#f2eee3,#b8d3bd,#fff4d8);
+  background-size:220%;
+  color:transparent;
+  background-clip:text;
+}
+.brand small{color:#d5c59e}
+.status{
+  color:#e4c77e;
+  border-color:rgba(216,182,107,.35);
+  background:rgba(22,68,44,.24);
+}
+.hero{
+  min-height:174px;
+  border-color:rgba(216,182,107,.34);
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(185,45,57,.19),transparent 42%),
+    linear-gradient(112deg,#102d20 0%,#0d1b14 56%,#211218 100%);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.22);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:26px;
+  bottom:-28px;
+  width:174px;
+  height:190px;
+  opacity:.78;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 260'%3E%3Cpath d='M110 8 98 28 105 28 80 65 93 65 59 108 77 108 37 157 183 157 143 108 161 108 127 65 140 65 115 28 122 28Z' fill='%23175b3b' stroke='%23d7b66b' stroke-width='2'/%3E%3Cpath d='M98 157h24v42H98z' fill='%238b5637'/%3E%3Cpath d='M110 0 115 12 128 13 118 22 121 35 110 28 99 35 102 22 92 13 105 12Z' fill='%23f0d17e'/%3E%3Ccircle cx='91' cy='82' r='7' fill='%23b52e3d' stroke='%23f2d18a' stroke-width='2'/%3E%3Ccircle cx='135' cy='99' r='7' fill='%23e0bd68' stroke='%23fff0c5' stroke-width='2'/%3E%3Ccircle cx='73' cy='137' r='8' fill='%23b52e3d' stroke='%23f2d18a' stroke-width='2'/%3E%3Ccircle cx='151' cy='137' r='8' fill='%23e0bd68' stroke='%23fff0c5' stroke-width='2'/%3E%3Cpath d='M22 203q30-18 58 0t60 0 58 0' fill='none' stroke='%23f5f0df' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='188' r='3' fill='%23fff'/%3E%3Ccircle cx='172' cy='184' r='3' fill='%23fff'/%3E%3C/svg%3E");
+}
+.hero::after{
+  content:"MERRY CHRISTMAS 2026";
+  position:absolute;
+  top:20px;
+  right:22px;
+  width:auto;
+  height:auto;
+  padding:7px 11px;
+  border:1px solid rgba(216,182,107,.38);
+  border-radius:30px;
+  background:rgba(5,18,11,.58);
+  color:#e8cc8b;
+  filter:none;
+  opacity:1;
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:1.8px;
+}
+.hero h1,.hero p{position:relative;z-index:1}
+.hero h1{max-width:75%}
+.hero h1 span{
+  background:linear-gradient(100deg,#fff5d9,#e5c476,#b8d6bd);
+  color:transparent;
+  background-clip:text;
+}
+.hero p{color:#c0cbbf}
+.kicker{color:#e2c783}
+.section-head h2{color:#f4efdf}
+.search{
+  border-color:rgba(216,182,107,.2);
+  background:linear-gradient(135deg,#111e16,#0d1711);
+}
+.search span{color:#e0bd70}
+.search:focus-within{border-color:rgba(216,182,107,.65);box-shadow:0 0 0 3px rgba(216,182,107,.08)}
+.card,.detail-card{
+  border-color:rgba(216,182,107,.2);
+  background:linear-gradient(145deg,#142019,#0e1711);
+}
+.card:hover{
+  border-color:#b99a58;
+  box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 22px rgba(27,103,62,.12);
+}
+.tag{
+  color:#e7cb8c;
+  border-color:rgba(216,182,107,.3);
+  background:rgba(135,35,46,.16);
+}
+.btn{
+  background:linear-gradient(120deg,#a52c3a,#74202c);
+  color:#fff8e9;
+  box-shadow:0 5px 14px rgba(92,20,30,.22);
+}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{
+  background:linear-gradient(135deg,#173d2a,#102719);
+  border:1px solid rgba(216,182,107,.28);
+  color:#e8d7ae;
+}
+.back{color:#e1c47f}
+.code-head{
+  background:#18251d;
+  border-color:rgba(216,182,107,.2);
+  color:#e3ca91;
+}
+pre{
+  background:#08110c;
+  border-color:rgba(216,182,107,.18);
+  color:#e4e8d9;
+}
+.menu-button{
+  border-color:rgba(216,182,107,.3);
+  background:linear-gradient(145deg,#173b28,#0b1911);
+}
+.menu-button:hover{border-color:#d8b66b;background:linear-gradient(145deg,#24583a,#102217)}
+.menu-button span{background:linear-gradient(90deg,#f0d58f,#e9e1c8)}
+.menu-button[aria-expanded="true"]{border-color:#d8b66b;background:#173b28}
+.menu-backdrop{background:rgba(0,8,4,.76)}
+.menu-panel{
+  border-color:rgba(216,182,107,.28);
+  background:linear-gradient(150deg,rgba(19,48,32,.98),rgba(8,20,13,.98));
+  box-shadow:0 22px 65px #000c,inset 0 1px #ffffff10;
+}
+.menu-label{color:#c3a96e}
+.menu-tab{color:#d9e1d5}
+.menu-tab .menu-symbol{
+  border-color:rgba(216,182,107,.2);
+  background:linear-gradient(145deg,#1c5033,#102719);
+  color:#e8d5a5;
+}
+.menu-tab:hover .menu-symbol{border-color:#d8b66b;background:linear-gradient(145deg,#286342,#173b28)}
+.menu-tab.active{
+  border-color:rgba(216,182,107,.35);
+  background:linear-gradient(110deg,rgba(142,38,49,.24),rgba(27,87,54,.2));
+  box-shadow:inset 3px 0 #d8b66b,0 6px 15px #0004;
+}
+.menu-tab.active .menu-symbol{
+  background:linear-gradient(145deg,#e8cc8a,#b88b45);
+  border-color:#f0d99e;
+  color:#172216;
+}
+#iconPage .icon-head{
+  border-color:rgba(216,182,107,.24);
+  background:linear-gradient(120deg,#173d29,#102117 75%);
+}
+#iconPage .icon-head h2{color:#f4e9c9}
+#iconPage .icon-head small{
+  border-color:rgba(216,182,107,.3);
+  background:rgba(0,0,0,.16);
+  color:#e5cd96;
+}
+.icon-search-row{
+  border-color:rgba(216,182,107,.2);
+  background:#0d1911;
+}
+.icon-search-row .search span{
+  border-color:rgba(216,182,107,.2);
+  background:#183322;
+  color:#e3c77d;
+}
+.icon-search-button{
+  border-color:#e3c77d;
+  background:linear-gradient(145deg,#e5cd91,#aa8748);
+  color:#172116;
+}
+.icon-item{
+  border-color:rgba(216,182,107,.19);
+  background:linear-gradient(150deg,#17281c,#0d1711 85%);
+}
+.icon-item:hover{
+  border-color:#b99a58;
+  background:linear-gradient(145deg,#21442d,#14251a);
+}
+.icon-item-preview{
+  border-color:rgba(216,182,107,.22);
+  background:radial-gradient(circle at 30% 20%,#31553a,#17291c 65%);
+}
+.icon-message{border-color:rgba(216,182,107,.25);background:rgba(255,255,255,.025)}
+.icon-dialog-card{
+  border-color:rgba(216,182,107,.3);
+  background:linear-gradient(145deg,#1a3323,#0b1710);
+}
+.icon-dialog-close{
+  border-color:rgba(216,182,107,.25);
+  background:linear-gradient(145deg,#244832,#14281b);
+}
+.icon-large-preview{border-color:rgba(216,182,107,.25);background-color:#102016}
+.icon-download{
+  border:1px solid rgba(216,182,107,.36);
+  background:linear-gradient(120deg,#a52c3a,#74202c);
+  color:#fff8e9;
+}
+footer{
+  border-top-color:rgba(216,182,107,.22);
+  color:#a9b9aa;
+}
+footer strong{color:#e4c77e}
+.toast{
+  border-color:rgba(216,182,107,.34);
+  background:#173d29;
+}
+.chess-page-heading,.account-page-heading{
+  border-color:rgba(216,182,107,.24)!important;
+  background:linear-gradient(110deg,#173d29,#101d14 72%,#26151a)!important;
+}
+.chess-kicker{color:#dfc27d!important}
+.chess-standard,.checkers-standard{
+  border-color:rgba(216,182,107,.32)!important;
+  color:#e2c77f!important;
+  background:rgba(12,43,25,.4)!important;
+}
+.chess-lobby,.checkers-lobby,.account-card,.chess-mode-card,.checkers-mode-card,.chess-side-panel,.checkers-side-panel{
+  border-color:rgba(216,182,107,.2)!important;
+  background:linear-gradient(145deg,#14271a,#0d1711)!important;
+}
+.chess-mode-icon,.checkers-mode-icon{color:#e4c67f!important}
+.chess-mode-tag,.checkers-mode-tag,.chess-live-badge,.checkers-live-badge{
+  border-color:rgba(216,182,107,.28)!important;
+  color:#e5cc91!important;
+  background:rgba(22,68,42,.26)!important;
+}
+.chess-primary-action,.checkers-primary-action{
+  background:linear-gradient(120deg,#a52c3a,#74202c)!important;
+}
+.chess-exit-button,.checkers-exit-button{
+  border-color:rgba(216,182,107,.28)!important;
+  background:linear-gradient(135deg,#173d2a,#102719)!important;
+  color:#ead9b2!important;
+}
+.chess-rules,.checkers-rules{
+  border-color:rgba(216,182,107,.2)!important;
+  background:#111e15!important;
+}
+.match-countdown-card,.avatar-editor-card{
+  border-color:rgba(216,182,107,.34)!important;
+  background:linear-gradient(145deg,#193b28,#0b1710)!important;
+}
+.match-countdown-number{
+  border-color:#d8b66b!important;
+  color:#f3d995!important;
+}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  inset:-120px 0 0;
+  z-index:4;
+  pointer-events:none;
+  background-repeat:repeat;
+}
+body::before{
+  opacity:.34;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(2px 2px at 110px 150px,rgba(255,255,255,.72) 98%,transparent),
+    radial-gradient(1px 1px at 190px 80px,rgba(255,255,255,.8) 98%,transparent);
+  background-size:230px 230px,310px 310px,180px 180px;
+  animation:christmasSnowFall 22s linear infinite;
+}
+body::after{
+  opacity:.19;
+  background-image:
+    radial-gradient(3px 3px at 70px 30px,rgba(238,218,165,.9) 98%,transparent),
+    radial-gradient(2px 2px at 170px 170px,rgba(255,255,255,.8) 98%,transparent);
+  background-size:370px 370px,270px 270px;
+  animation:christmasSnowFall 34s linear infinite reverse;
+}
+@keyframes christmasSnowFall{
+  from{background-position:0 -120px,0 -220px,0 -80px}
+  to{background-position:0 900px,0 760px,0 1100px}
+}
+@media(max-width:520px){
+  .hero{min-height:165px;padding:24px 20px 28px}
+  .hero h1{max-width:100%;padding-top:16px}
+  .hero p{max-width:82%}
+  .hero::before{right:-12px;bottom:-48px;width:122px;height:155px;opacity:.34}
+  .hero::after{top:12px;right:12px;padding:5px 8px;font-size:7px;letter-spacing:1.2px}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before,body::after{animation:none!important}
+}
